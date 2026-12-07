@@ -152,4 +152,19 @@ mod tests {
         assert_eq!(all.hats[0].pixels[175 * 256 + 20][3], 255);
         assert_eq!(all.hats[0].pixels[40 * 256 + 20][3], 0);
     }
+
+    /// Writes what a face can wear as raw pictures (blue, green, red, alpha) into the folder
+    /// FILTERS_SPRITES, for the illustration on the website: `cargo test -- --ignored`.
+    #[test]
+    #[ignore]
+    fn the_pictures_for_the_website() {
+        let Ok(folder) = std::env::var("FILTERS_SPRITES") else { return };
+        let all = all();
+        for (name, set) in [("emoji", &all.emoji), ("glasses", &all.glasses), ("hat", &all.hats), ("moustache", &all.moustaches)] {
+            for (n, sprite) in set.iter().enumerate() {
+                let bytes: Vec<u8> = sprite.pixels.iter().flatten().copied().collect();
+                std::fs::write(format!("{folder}/{name}{n}_{}x{}.bgra", sprite.width, sprite.height), bytes).unwrap();
+            }
+        }
+    }
 }

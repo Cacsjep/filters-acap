@@ -31,7 +31,8 @@ choose the `.eap` file, start it and open it.
 
 It needs an Axis camera with an ARTPEC-8 or ARTPEC-9 processor and AXIS OS 12.11 or newer. It was
 tried on an ARTPEC-8 camera with AXIS OS 12.11; the face detector for ARTPEC-9 is included and not
-yet tried on a device. The app is unsigned: the camera must allow unsigned apps.
+yet tried on a device. The release holds a signed package (`signed_...eap`) and the plain one; the plain one needs
+"Allow unsigned apps" switched on in the camera.
 
 ## Switching it from another system
 
