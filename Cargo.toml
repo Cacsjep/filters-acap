@@ -1,6 +1,6 @@
 [package]
 name = "filters"
-description = "Replaces the picture, or an area of it, with a filtered one: edges, a sketch or a pencil drawing, on every stream."
+description = "Replaces the picture, or an area of it, with a filtered one on every stream: edges, a sketch, a cartoon, a heat look, highlight compensation, or faces that are blurred, covered or dressed up."
 version = "1.0.0"
 edition = "2021"
 license = "MIT"
