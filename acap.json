@@ -1,0 +1,8 @@
+{
+  "name": "filters",
+  "friendlyName": "Filters",
+  "package": "filters",
+  "vendor": "contact@acs-dev.org",
+  "vendorId": "926cbaa903",
+  "minOs": "12.11"
+}

@@ -1,0 +1,47 @@
+# Publishes the app's website to GitHub Pages: what it is, the download, how to install it, and
+# what each user level can do (read from the app's own route table). Pictures come from site/.
+# Runs on a change of the app and after every successful build of a release tag.
+name: pages
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'site/**', 'acap.json', 'Cargo.toml', '.github/workflows/pages.yml']
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node acapkit/tools/acap.mjs site .
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

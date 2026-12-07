@@ -1,0 +1,39 @@
+# Builds the app into a package for the camera (.eap, aarch64) on every push and pull request.
+# A tag "v<version>" also makes a release that holds the package. The tag must be the version
+# in Cargo.toml; the build refuses anything else.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  eap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests on this machine
+        run: cargo test
+      - name: Build image, tests, cross-build, package
+        run: node acapkit/tools/acap.mjs build .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eap
+          path: build/*.eap
+          if-no-files-found: error
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/*.eap --title "$GITHUB_REF_NAME" --generate-notes

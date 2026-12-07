@@ -1,0 +1,15 @@
+/* Two columns: the picture on the left, the few settings on the right. */
+.cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 1fr); gap: calc(var(--gap) * 2); align-items: start; }
+.settings ak-params { display: block; margin-top: var(--gap); }
+ak-banner { margin-bottom: var(--gap); }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The user's own pictures: a small view of each before its name. */
+#pictures { margin-top: calc(var(--gap) * 2); }
+.pic { display: flex; align-items: center; gap: 12px; }
+.pic canvas { width: var(--ctl-s); height: var(--ctl-s); border-radius: 8px; flex: none; }
+#cropper ak-crop { width: 100%; }
+#cropper .sub { display: block; }
+#cropper .group { margin: 0; }

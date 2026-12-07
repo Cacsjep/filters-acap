@@ -1,0 +1,35 @@
+[package]
+name = "filters"
+description = "Replaces the picture, or an area of it, with a filtered one: edges, a sketch or a pencil drawing, on every stream."
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# The app is its own workspace; the kit's crates come from the submodule.
+[workspace]
+exclude = ["acapkit"]
+
+[features]
+# Puts the built pages into the binary. Without it the app builds on a PC with no pages.
+embed = []
+
+[dependencies]
+acapkit-http = { path = "acapkit/crates/acapkit-http" }
+acapkit-sys = { path = "acapkit/crates/acapkit-sys" }
+acapkit-data = { path = "acapkit/crates/acapkit-data" }
+acapkit-json = { path = "acapkit/crates/acapkit-json" }
+acapkit-vdo = { path = "acapkit/crates/acapkit-vdo" }
+acapkit-axo = { path = "acapkit/crates/acapkit-axo" }
+acapkit-larod = { path = "acapkit/crates/acapkit-larod" }
+
+[build-dependencies]
+acapkit-assets = { path = "acapkit/crates/acapkit-assets" }
+
+# Small and fast, and a panic ends the process so that the camera restarts the app.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

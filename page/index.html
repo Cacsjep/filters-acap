@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filters</title>
+  <link rel="stylesheet" href="kit/design/kit.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="screen">
+    <div class="pane">
+      <div class="surface"><div class="scroll pad"><main>
+        <ak-banner id="banner" kind="warn" hidden><span id="trouble"></span></ak-banner>
+        <div class="cols">
+          <section class="picture">
+            <ak-live id="live" hide="live" resolutions="camera" codecs="camera" codec="h264" resolution="1280x720" bar="below" label="The camera's picture with the filter"><ak-draw id="draw" slot="overlay" max="1" readonly label="Area of the filter"></ak-draw></ak-live>
+          </section>
+          <section class="settings">
+            <ak-empty id="nostate" kind="loading" heading="Asking the filter" text="What it is doing appears here."></ak-empty>
+            <div class="group" id="state" hidden>
+              <div class="row"><span class="grow"><span class="title">State</span><span class="sub" id="why"></span></span><span class="badge" id="phase"></span></div>
+              <div class="row"><span class="grow"><span class="title">Where</span><span class="sub" id="areasaid">The whole picture</span></span><ak-seg id="where" value="whole" label="Where the filter is" disabled><option value="whole">Whole picture</option><option value="part">An area</option></ak-seg></div>
+            </div>
+            <ak-params id="filter" src="../api/op/filter"></ak-params>
+            <div id="pictures" hidden>
+              <div class="caprow"><span class="cap">Your pictures</span><button class="round" type="button" id="add" aria-label="Add pictures" data-tip="Add pictures"><ak-icon name="plus"></ak-icon></button></div>
+              <div class="group" id="piclist"></div>
+              <ak-empty id="nopics" kind="loading" heading="Reading your pictures" text="They appear here."></ak-empty>
+              <input type="file" id="file" accept="image/*" multiple hidden aria-label="Picture files">
+            </div>
+          </section>
+        </div>
+      </main></div></div>
+      <ak-dialog id="cropper" label="Add a picture" fixed>
+        <ak-crop id="crop" size="256" label="The picture as a face will wear it"></ak-crop>
+        <span class="sub" id="cropsaid" aria-live="polite"></span>
+        <div class="group"><div class="row"><span class="grow"><span class="title">Cut round</span><span class="sub">For a picture without a clear background</span></span><ak-switch id="round" label="Cut round"></ak-switch></div></div>
+        <ak-field id="picname" label="Name" maxlength="40"></ak-field>
+        <button slot="foot" class="pill" type="button" id="skip">Skip</button>
+        <button slot="foot" class="pill primary" type="button" id="keep">Add</button>
+      </ak-dialog>
+      <div class="notch tl"><span class="pill lead">Filters</span></div>
+      <div class="notch tr"><ak-theme></ak-theme></div>
+    </div>
+  </div>
+</body>
+</html>
